@@ -1,0 +1,21 @@
+name: Make visuals
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  make-visuals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip Pillow
+      - run: python scripts/make_visuals.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode-visuals
+          path: out/*.png
